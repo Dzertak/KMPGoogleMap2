@@ -1,13 +1,14 @@
 import UIKit
 import SwiftUI
 import ComposeApp
+import Foundation
 
 
 struct ComposeView: UIViewControllerRepresentable {
     func makeUIViewController(context: Context) -> UIViewController {
         MainViewControllerKt.MainViewController(
-            mapUIViewController: { () -> UIViewController in
-                return UIHostingController(rootView: GoogleMapView())
+            mapUIViewController: { (it: [Coordinate]) -> UIViewController in
+                return UIHostingController(rootView: GoogleMapView(coordinates: it))
             }
         )
     }

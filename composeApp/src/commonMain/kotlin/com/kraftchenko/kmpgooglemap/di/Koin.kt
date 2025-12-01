@@ -10,12 +10,9 @@ import com.kraftchenko.kmpgooglemap.presentor.coordinate.CoordinateViewModel
 import com.kraftchenko.kmpgooglemap.presentor.map.MapViewModel
 import kotlinx.coroutines.NonCancellable.get
 import org.koin.core.context.startKoin
-import org.koin.core.module.dsl.factoryOf
-import org.koin.core.module.dsl.viewModelOf
+import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 import org.koin.dsl.KoinAppDeclaration
-import org.koin.dsl.bind
-import kotlin.coroutines.EmptyCoroutineContext.get
 
 val dataModule = module {
 
@@ -27,8 +24,8 @@ val dataModule = module {
     factory { ObserveCoordinatesUseCase(get()) }
 
     //viewmodel
-    factory { CoordinateViewModel(get(), get()) }
-    factory { MapViewModel(get()) }
+    viewModel { CoordinateViewModel(get(), get()) }
+    viewModel { MapViewModel(get<ObserveCoordinatesUseCase>()) }
 
 }
 

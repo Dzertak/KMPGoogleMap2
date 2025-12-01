@@ -1,5 +1,6 @@
 import SwiftUI
 import GoogleMaps
+import ComposeApp
 
 @main
 struct iOSApp: App {

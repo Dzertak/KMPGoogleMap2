@@ -11,10 +11,12 @@ import kotlinx.cinterop.ExperimentalForeignApi
 @Composable
 actual fun MapComponent(coordinates: List<Coordinate>) {
     UIKitViewController(
+//        factory = {
+//            GoogleMapViewControllerWrapper(coordinates)
+//        },
         factory = {
-            GoogleMapViewControllerWrapper(coordinates)
+            mapViewController(coordinates)
         },
-        //factory = mapViewController,
         modifier = Modifier.fillMaxSize(),
     )
 }

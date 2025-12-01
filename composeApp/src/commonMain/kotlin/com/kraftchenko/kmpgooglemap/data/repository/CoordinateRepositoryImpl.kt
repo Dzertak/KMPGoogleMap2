@@ -5,6 +5,7 @@ import com.kraftchenko.kmpgooglemap.domain.CoordinateRepository
 import com.kraftchenko.kmpgooglemap.domain.model.Coordinate
 import com.kraftchenko.kmpgooglemap.utils.toDomain
 import com.kraftchenko.kmpgooglemap.utils.toEntity
+import com.rickclephas.kmp.nativecoroutines.NativeCoroutines
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
@@ -24,6 +25,7 @@ class CoordinateRepositoryImpl(
         return coordinateDao.getAllCoordinates().map { it.toDomain() }
     }
 
+    
     override fun observeCoordinates(): Flow<List<Coordinate>> {
         return coordinateDao.getCoordinatesFlow().map { list -> list.map { it.toDomain() } }
     }

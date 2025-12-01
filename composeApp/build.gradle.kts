@@ -56,6 +56,7 @@ kotlin {
             implementation(libs.koin.compose.viewmodel)
             implementation(libs.koin.compose.navigation)
             implementation(libs.voyager.koin)
+            implementation(libs.coroutines)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
